@@ -1,0 +1,564 @@
+<title>NIS Party ทายเพลง</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
+<style>
+/* Layout: storyboard — flow strip, then scene cards (iPad frame + notes) in a 2-col grid, then rules & open questions.
+   Single bright "party" look on purpose; game screens are a night-stage so colours pop on an iPad in a dim hall. */
+:root{
+  color-scheme: light;
+  --paper:#FFF6FA;      /* page ground, pink-tinted white */
+  --ink:#221B45;        /* text + iPad bezel */
+  --muted:#6E6890;
+  --line:#EBDDEB;
+  --stage:#24195A;      /* game screen ground */
+  --stage-2:#3A2585;
+  --pink:#FF2E7E;       /* team 1 */
+  --sky:#2E8BFF;        /* team 2 */
+  --sun:#FFC629;        /* skip / primary CTA */
+  --mint:#14D3A9;       /* correct */
+  --orange:#FF7A1A;
+  --red:#FF4A4A;
+  --display:"Mitr", "Noto Sans Thai", system-ui, sans-serif;
+  --body:"IBM Plex Sans Thai", "Noto Sans Thai", system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 64px}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:1.2;text-wrap:balance;margin:0}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding-block:48px 28px;display:grid;gap:14px}
+.tag{display:inline-flex;gap:8px;align-items:center;font-family:var(--display);font-weight:500;font-size:13px;letter-spacing:.08em;
+  text-transform:uppercase;background:var(--ink);color:var(--sun);padding:5px 12px;border-radius:99px;width:max-content}
+.hero h1{font-size:clamp(34px,6vw,64px);font-weight:700;letter-spacing:-.01em}
+.hero h1 .hl{background:linear-gradient(transparent 62%, var(--sun) 62%);padding:0 .1em}
+.hero p{max-width:68ch;color:var(--muted);margin:0;font-size:16px}
+.confetti-top{position:absolute;right:0;top:30px;width:min(320px,40vw);height:140px;pointer-events:none;
+  background:
+   radial-gradient(circle at 10% 30%, var(--pink) 0 6px, transparent 7px),
+   radial-gradient(circle at 35% 70%, var(--sun) 0 8px, transparent 9px),
+   radial-gradient(circle at 60% 20%, var(--mint) 0 5px, transparent 6px),
+   radial-gradient(circle at 80% 60%, var(--sky) 0 7px, transparent 8px),
+   radial-gradient(circle at 92% 18%, var(--orange) 0 5px, transparent 6px),
+   radial-gradient(circle at 48% 45%, var(--pink) 0 3px, transparent 4px)}
+@media (max-width:700px){.confetti-top{display:none}}
+
+/* ---------- flow strip ---------- */
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 36px;padding:14px;border-radius:18px;background:#fff;border:2px solid var(--line)}
+.flow a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-family:var(--display);font-size:14px;
+  padding:6px 12px 6px 6px;border-radius:99px;background:var(--paper)}
+.flow a:hover,.flow a:focus-visible{background:var(--sun);outline:none}
+.flow b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:500}
+.flow .arr{color:var(--muted);font-size:14px}
+
+/* ---------- scenes ---------- */
+.scenes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px}
+@media (max-width:860px){.scenes{grid-template-columns:minmax(0,1fr)}}
+.scene{display:grid;gap:14px;align-content:start;scroll-margin-top:16px}
+.scene-head{display:flex;gap:12px;align-items:baseline}
+.scene-no{font-family:var(--display);font-weight:700;font-size:15px;color:#fff;background:var(--pink);border-radius:10px;padding:2px 10px;flex:none}
+.scene:nth-child(4n+2) .scene-no{background:var(--sky)}
+.scene:nth-child(4n+3) .scene-no{background:var(--mint)}
+.scene:nth-child(4n+4) .scene-no{background:var(--orange)}
+.scene h2{font-size:20px;font-weight:600}
+.notes{margin:0;padding-left:20px;color:var(--ink);display:grid;gap:4px;font-size:14.5px}
+.notes li::marker{color:var(--pink)}
+.notes em{font-style:normal;background:#FFF0B8;padding:0 4px;border-radius:4px}
+
+/* ---------- iPad frame ---------- */
+.ipad{background:var(--ink);border-radius:28px;padding:16px;box-shadow:0 18px 40px -18px rgba(34,27,69,.55);max-width:100%}
+@media (max-width:500px){.ipad{border-radius:18px;padding:9px}}
+.screen{position:relative;aspect-ratio:4/3;max-width:100%;container-type:inline-size;border-radius:12px;overflow:hidden;
+  color:#fff;font-family:var(--display);
+  background:
+   radial-gradient(circle at 8% 14%, rgba(255,46,126,.9) 0 .6cqw, transparent .7cqw),
+   radial-gradient(circle at 91% 10%, rgba(255,198,41,.9) 0 .8cqw, transparent .9cqw),
+   radial-gradient(circle at 85% 88%, rgba(20,211,169,.9) 0 .6cqw, transparent .7cqw),
+   radial-gradient(circle at 12% 84%, rgba(46,139,255,.9) 0 .7cqw, transparent .8cqw),
+   radial-gradient(circle at 70% 4%, rgba(255,122,26,.9) 0 .45cqw, transparent .55cqw),
+   radial-gradient(circle at 4% 52%, rgba(255,198,41,.8) 0 .45cqw, transparent .55cqw),
+   radial-gradient(ellipse at 50% 120%, var(--stage-2), var(--stage) 70%);
+  display:flex;flex-direction:column}
+.screen.t1{--team:var(--pink)}
+.screen.t2{--team:var(--sky)}
+
+/* screen atoms (all sized in cqw so they scale with the frame) */
+.s-pad{padding:3.2cqw 4cqw;display:flex;flex-direction:column;flex:1;gap:2cqw;min-height:0}
+.s-top{display:flex;justify-content:space-between;align-items:center;gap:2cqw}
+.chip{font-size:1.8cqw;font-weight:500;letter-spacing:.12em;padding:.6cqw 1.6cqw;border-radius:99px;background:rgba(255,255,255,.12);color:var(--sun)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:1.2cqw;border-radius:2.4cqw;font-weight:600;font-size:3cqw;
+  padding:1.8cqw 4cqw;color:var(--ink);background:var(--sun);box-shadow:0 .8cqw 0 rgba(0,0,0,.25)}
+.btn.ghost{background:rgba(255,255,255,.12);color:#fff;box-shadow:none;font-weight:500;font-size:2.2cqw;padding:1.3cqw 2.6cqw}
+.btn.mint{background:var(--mint)}
+.btn.team{background:var(--team);color:#fff}
+.center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqw;text-align:center;min-height:0}
+.big-title{font-size:13cqw;font-weight:700;line-height:1;letter-spacing:-.02em}
+.big-title .y{color:var(--sun)}
+.sub{font-size:2.4cqw;color:rgba(255,255,255,.75);font-weight:400}
+.note-deco{position:absolute;font-size:6cqw;opacity:.9;font-family:var(--body)}
+
+/* team pill / timer */
+.pill{display:inline-flex;align-items:center;gap:1cqw;background:var(--team);color:#fff;padding:.8cqw 2cqw;border-radius:99px;font-size:2.3cqw;font-weight:600}
+.pill i{width:1.6cqw;height:1.6cqw;border-radius:50%;background:#fff;opacity:.85}
+.score{font-size:2.2cqw;color:rgba(255,255,255,.8)}
+.score b{font-size:3.6cqw;color:#fff;margin-left:.6cqw}
+.timer{--p:.75;width:11cqw;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:3cqw;font-weight:600;
+  background:conic-gradient(var(--mint) calc(var(--p)*360deg), rgba(255,255,255,.14) 0);position:relative;font-variant-numeric:tabular-nums}
+.timer::before{content:"";position:absolute;inset:1.1cqw;border-radius:50%;background:var(--stage)}
+.timer span{position:relative}
+.timer.warn{background:conic-gradient(var(--red) calc(var(--p)*360deg), rgba(255,255,255,.14) 0)}
+
+/* song number + player */
+.song-no{font-size:2.4cqw;color:rgba(255,255,255,.7);letter-spacing:.1em}
+.song-no b{display:block;font-size:12cqw;line-height:1;color:#fff;letter-spacing:-.02em}
+.eq{display:flex;gap:.8cqw;align-items:flex-end;height:6cqw}
+.eq span{width:1.3cqw;border-radius:.6cqw;background:var(--team);animation:eq 1s ease-in-out infinite}
+.eq span:nth-child(2){animation-delay:-.3s;background:var(--sun)}
+.eq span:nth-child(3){animation-delay:-.6s;background:var(--mint)}
+.eq span:nth-child(4){animation-delay:-.15s;background:var(--orange)}
+.eq span:nth-child(5){animation-delay:-.45s}
+@keyframes eq{0%,100%{height:25%}50%{height:100%}}
+@media (prefers-reduced-motion:reduce){.eq span{animation:none;height:60%}}
+.play{width:13cqw;aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 1.6cqw rgba(255,255,255,.15)}
+.play::after{content:"";width:0;height:0;border-left:4.4cqw solid var(--ink);border-top:2.7cqw solid transparent;border-bottom:2.7cqw solid transparent;margin-left:1cqw}
+.play.pause::after{border:0;width:4cqw;height:5cqw;margin:0;background:linear-gradient(90deg,var(--ink) 0 35%,transparent 35% 65%,var(--ink) 65%)}
+.actions{display:flex;gap:2.4cqw;justify-content:center}
+.actions .btn{min-width:24cqw}
+
+/* 1–15 progress strip */
+.strip{display:grid;grid-template-columns:repeat(15,1fr);gap:.7cqw}
+.strip span{aspect-ratio:1;border-radius:1cqw;display:grid;place-items:center;font-size:1.9cqw;font-weight:500;background:rgba(255,255,255,.1);color:rgba(255,255,255,.55);font-variant-numeric:tabular-nums}
+.strip .ok{background:var(--mint);color:var(--ink)}
+.strip .sk{background:var(--sun);color:var(--ink)}
+.strip .now{background:#fff;color:var(--ink);box-shadow:0 0 0 .5cqw var(--team)}
+.strip .dim{opacity:.35}
+.legend{display:flex;gap:2.4cqw;justify-content:center;font-size:1.7cqw;color:rgba(255,255,255,.7);font-family:var(--body)}
+.legend i{display:inline-block;width:1.5cqw;height:1.5cqw;border-radius:.4cqw;margin-right:.6cqw;vertical-align:-.2cqw}
+
+/* team setup */
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:3cqw;flex:1;align-content:center}
+.team-card{border-radius:3cqw;padding:3cqw;background:rgba(255,255,255,.08);border:.4cqw solid var(--team);display:grid;gap:1.6cqw}
+.team-card .lbl{font-size:2cqw;color:var(--team);letter-spacing:.1em;font-weight:500}
+.field{background:#fff;color:var(--ink);border-radius:1.6cqw;padding:1.8cqw 2cqw;font-size:3.2cqw;font-weight:500;display:flex;justify-content:space-between;align-items:center}
+.field::after{content:"";width:.3cqw;height:3.4cqw;background:var(--team)}
+.mascot{width:9cqw;aspect-ratio:1;border-radius:50%;background:var(--team);display:grid;place-items:center;font-size:4.4cqw;font-weight:700;justify-self:start}
+
+/* playlist (host) */
+.plist{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2cqw;flex:1;align-content:start}
+.prow{display:flex;align-items:center;gap:1.2cqw;background:rgba(255,255,255,.08);border-radius:1.4cqw;padding:1.1cqw 1.4cqw;font-size:1.75cqw;font-family:var(--body);min-width:0}
+.prow b{font-family:var(--display);font-size:2.2cqw;color:var(--sun);flex:none;font-variant-numeric:tabular-nums}
+.prow span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0;color:rgba(255,255,255,.85)}
+.prow i{font-style:normal;color:var(--mint);flex:none}
+
+/* overlays */
+.burst{position:absolute;inset:0;pointer-events:none;
+  background:
+   radial-gradient(circle at 20% 30%, var(--sun) 0 .9cqw, transparent 1cqw),
+   radial-gradient(circle at 78% 26%, var(--pink) 0 1.1cqw, transparent 1.2cqw),
+   radial-gradient(circle at 30% 72%, var(--sky) 0 .8cqw, transparent .9cqw),
+   radial-gradient(circle at 70% 70%, var(--orange) 0 1cqw, transparent 1.1cqw),
+   radial-gradient(circle at 50% 14%, var(--mint) 0 .7cqw, transparent .8cqw),
+   radial-gradient(circle at 88% 50%, var(--sun) 0 .6cqw, transparent .7cqw),
+   radial-gradient(circle at 10% 55%, var(--mint) 0 .9cqw, transparent 1cqw)}
+.reveal{background:#fff;color:var(--ink);border-radius:3cqw;padding:2.6cqw 5cqw;display:grid;gap:.6cqw;transform:rotate(-1.5deg);box-shadow:0 1.2cqw 0 var(--mint)}
+.reveal small{font-size:1.9cqw;color:var(--muted);letter-spacing:.1em}
+.reveal strong{font-size:4.4cqw;line-height:1.15}
+.reveal span{font-size:2.4cqw;color:var(--muted);font-family:var(--body)}
+.plus{font-size:9cqw;font-weight:700;color:var(--mint);line-height:1}
+.banner{align-self:center;background:var(--sun);color:var(--ink);font-weight:600;font-size:2.3cqw;padding:1cqw 3cqw;border-radius:99px}
+.peek{font-size:1.8cqw;font-family:var(--body);color:rgba(255,255,255,.6);border:.25cqw dashed rgba(255,255,255,.35);border-radius:1.2cqw;padding:.8cqw 1.6cqw}
+
+/* time up + scoreboard */
+.timeup{font-size:12cqw;font-weight:700;color:var(--red);line-height:1;transform:rotate(-3deg);text-shadow:0 1cqw 0 rgba(0,0,0,.25)}
+.stats{display:flex;gap:2cqw}
+.stat{background:rgba(255,255,255,.1);border-radius:2cqw;padding:1.4cqw 2.6cqw;font-size:1.9cqw;color:rgba(255,255,255,.75);text-align:center;font-family:var(--body)}
+.stat b{display:block;font-family:var(--display);font-size:4.6cqw;color:#fff;line-height:1.1}
+.podium{display:flex;gap:5cqw;align-items:flex-end;justify-content:center;flex:1;min-height:0}
+.col{display:grid;justify-items:center;gap:1cqw}
+.col .bar{width:16cqw;border-radius:2cqw 2cqw 0 0;display:grid;place-items:start center;padding-top:1.4cqw;font-size:6cqw;font-weight:700}
+.col .name{font-size:2.4cqw;font-weight:600}
+.crown{font-size:2cqw;background:var(--sun);color:var(--ink);padding:.4cqw 1.6cqw;border-radius:99px;font-weight:600}
+.grid15{display:grid;grid-template-columns:7cqw repeat(15,1fr);gap:.5cqw;font-size:1.6cqw;align-items:center}
+.grid15 .h{color:rgba(255,255,255,.55);text-align:center;font-variant-numeric:tabular-nums}
+.grid15 .n{font-weight:600;font-size:1.8cqw}
+.grid15 .c{aspect-ratio:1;border-radius:.6cqw;background:rgba(255,255,255,.1)}
+.grid15 .c.y1{background:var(--pink)}
+.grid15 .c.y2{background:var(--sky)}
+
+/* host answer card (organiser sees the title) */
+.host{background:#fff;color:var(--ink);border-radius:2cqw;padding:1.6cqw 2.4cqw;display:grid;gap:.3cqw;text-align:left;width:30cqw;
+  border:.4cqw dashed var(--sun);font-family:var(--body)}
+.host small{font-size:1.6cqw;color:var(--muted);letter-spacing:.06em}
+.host strong{font-family:var(--display);font-size:3.2cqw;line-height:1.15}
+.host span{font-size:2cqw;color:var(--muted)}
+/* song-set picker */
+.sets{display:grid;grid-template-columns:1fr 1fr;gap:4cqw;flex:1;align-content:center;padding-inline:3cqw}
+.set-card{border-radius:3.4cqw;padding:3.4cqw;display:grid;gap:1cqw;justify-items:center;text-align:center;background:rgba(255,255,255,.08);border:.5cqw solid var(--c)}
+.set-card .n{font-size:15cqw;font-weight:700;line-height:1;color:var(--c)}
+.set-card .t{font-size:2.6cqw;font-weight:500}
+.set-card .s{font-size:1.9cqw;color:rgba(255,255,255,.7);font-family:var(--body)}
+.set-card.pick{background:var(--c);color:var(--ink);box-shadow:0 0 0 1.2cqw rgba(255,255,255,.15)}
+.set-card.pick .n{color:var(--ink)}
+.set-card.pick .s{color:var(--ink)}
+.tabs{display:flex;gap:1cqw}
+.tabs span{font-size:2.2cqw;padding:.8cqw 2.4cqw;border-radius:99px;background:rgba(255,255,255,.1)}
+.tabs .on{background:var(--sun);color:var(--ink);font-weight:600}
+.sound{display:inline-flex;align-items:center;gap:1cqw;font-size:2cqw;color:var(--sun);font-family:var(--body)}
+
+/* ---------- lower sections ---------- */
+.section{margin-top:64px;display:grid;gap:18px}
+.section > h2{font-size:28px;font-weight:600}
+.section > p{margin:0;color:var(--muted);max-width:70ch}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.box{background:#fff;border-radius:20px;padding:22px;border:2px solid var(--line);display:grid;gap:10px;align-content:start;min-width:0}
+.box h3{font-size:18px;font-weight:600;display:flex;gap:10px;align-items:center}
+.box h3 .dot{width:12px;height:12px;border-radius:50%;flex:none}
+.box ol,.box ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.q{border-left:5px solid var(--sun);padding:4px 0 4px 14px;display:grid;gap:4px}
+.q strong{font-family:var(--display);font-weight:500;font-size:16px}
+.q span{color:var(--muted);font-size:14px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;background:var(--paper);padding:1px 6px;border-radius:6px;word-break:break-all}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="confetti-top" aria-hidden="true"></div>
+    <span class="tag">NIS Party 2026 · Storyboard v2</span>
+    <h1>เกม<span class="hl">ทายเพลง</span> บน iPad</h1>
+    <p>2 ทีม · เพลง 2 ชุด ชุดละ 15 เพลง · ทีมแรกได้เลือกชุดเพลงก่อน ทีมที่สองได้ชุดที่เหลือ · ทีมละ 3 นาที · ทายถูกเพลงละ 3 คะแนน (เต็ม 45) · ข้ามได้แล้ววนกลับมาทายใหม่ถ้ายังมีเวลา · หมดเวลามีเสียงเตือน · ผู้จัดเห็นชื่อเพลงบนจอเพื่อกดว่าทายถูก</p>
+  </header>
+
+  <nav class="flow" aria-label="ลำดับหน้าจอ">
+    <a href="#s1"><b>1</b>หน้าแรก</a><span class="arr">→</span>
+    <a href="#s2"><b>2</b>เช็กเพลง</a><span class="arr">→</span>
+    <a href="#s3"><b>3</b>ทีม 1 เลือกชุดเพลง</a><span class="arr">→</span>
+    <a href="#s4"><b>4</b>พร้อมเล่น</a><span class="arr">→</span>
+    <a href="#s5"><b>5</b>ทายเพลง</a><span class="arr">→</span>
+    <a href="#s6"><b>6</b>ทายถูก +3</a><span class="arr">→</span>
+    <a href="#s7"><b>7</b>วนเพลงที่ข้าม</a><span class="arr">→</span>
+    <a href="#s8"><b>8</b>หมดเวลา</a><span class="arr">→ ทีม 2 เล่นชุดที่เหลือ (4–8) →</span>
+    <a href="#s9"><b>9</b>สรุปคะแนน</a>
+  </nav>
+
+  <main class="scenes">
+
+    <!-- 1 HOME -->
+    <section class="scene" id="s1">
+      <div class="scene-head"><span class="scene-no">1</span><h2>หน้าแรก</h2></div>
+      <div class="ipad"><div class="screen">
+        <span class="note-deco" style="left:9%;top:22%;color:var(--pink)">♪</span>
+        <span class="note-deco" style="right:10%;top:30%;color:var(--sun)">♫</span>
+        <span class="note-deco" style="right:22%;bottom:16%;color:var(--mint)">♪</span>
+        <div class="s-pad">
+          <div class="s-top"><span class="chip">NIS PARTY 2026</span><span class="btn ghost">รายการเพลง</span></div>
+          <div class="center">
+            <div class="sub">เกมประจำงานเลี้ยงปีใหม่</div>
+            <div class="big-title">ทาย<span class="y">เพลง</span></div>
+            <div class="sub">2 ทีม · 2 ชุดเพลง · ทีมละ 3 นาที · เพลงละ 3 คะแนน</div>
+            <div style="height:1cqw"></div>
+            <span class="btn">เริ่มเกม ▶</span>
+          </div>
+        </div>
+      </div></div>
+      <ul class="notes">
+        <li>โลโก้ NIS Party 2026 กับชื่อเกมตัวใหญ่ พื้นหลังโทนกลางคืนมีจุดคอนเฟตตีหลากสี</li>
+        <li>ปุ่ม <em>เริ่มเกม</em> ปุ่มเดียวเด่น ๆ ไม่ต้องตั้งชื่อทีม เข้าเกมได้เลย</li>
+        <li>ปุ่ม “รายการเพลง” มุมขวาให้ผู้จัดเช็กเพลงก่อนงานเริ่ม</li>
+      </ul>
+    </section>
+
+    <!-- 2 PLAYLIST -->
+    <section class="scene" id="s2">
+      <div class="scene-head"><span class="scene-no">2</span><h2>เช็กรายการเพลง (สำหรับผู้จัด)</h2></div>
+      <div class="ipad"><div class="screen">
+        <div class="s-pad">
+          <div class="s-top">
+            <div class="tabs"><span class="on">ชุดที่ 1</span><span>ชุดที่ 2</span></div>
+            <span class="chip" style="color:var(--mint)">พร้อม 30/30</span>
+          </div>
+          <div class="plist">
+            <div class="prow"><b>01</b><span>ชื่อเพลง — ศิลปิน</span><i>✓</i></div>
+            <div class="prow"><b>02</b><span>ชื่อเพลง — ศิลปิน</span><i>✓</i></div>
+            <div class="prow"><b>03</b><span>ชื่อเพลง — ศิลปิน</span><i>✓</i></div>
+            <div class="prow"><b>04</b><span>ชื่อเพลง — ศิลปิน</span><i>✓</i></div>
+            <div class="prow"><b>05</b><span>ชื่อเพลง — ศิลปิน</span><i>✓</i></div>
+            <div class="prow"><b>06</b><span>ชื่อเพลง — ศิลปิน</span><i>✓</i></div>
+            <div class="prow"><b>07</b><span>ชื่อเพลง — ศิลปิน</span><i>✓</i></div>
+            <div class="prow"><b>08</b><span>ชื่อเพลง — ศิลปิน</span><i>✓</i></div>
+            <div class="prow"><b>09</b><span>ชื่อเพลง — ศิลปิน</span><i>✓</i></div>
+            <div class="prow"><b>10</b><span>ชื่อเพลง — ศิลปิน</span><i>✓</i></div>
+            <div class="prow"><b>11</b><span>ชื่อเพลง — ศิลปิน</span><i>✓</i></div>
+            <div class="prow"><b>12</b><span>ชื่อเพลง — ศิลปิน</span><i>✓</i></div>
+            <div class="prow"><b>13</b><span>ชื่อเพลง — ศิลปิน</span><i>✓</i></div>
+            <div class="prow"><b>14</b><span>ชื่อเพลง — ศิลปิน</span><i>✓</i></div>
+            <div class="prow"><b>15</b><span>ชื่อเพลง — ศิลปิน</span><i>✓</i></div>
+          </div>
+          <div class="s-top"><span class="btn ghost">ฟังตัวอย่างทีละเพลง</span><span class="btn" style="font-size:2.4cqw">กลับหน้าแรก</span></div>
+        </div>
+      </div></div>
+      <ul class="notes">
+        <li>เพลงแยกเป็น 2 โฟลเดอร์: <code>Music/ชุด1/</code> และ <code>Music/ชุด2/</code> โฟลเดอร์ละ 15 ไฟล์</li>
+        <li>ตั้งชื่อไฟล์แบบ <code>01 - ชื่อเพลง - ศิลปิน.mp3</code> ระบบเรียงตามเลข 01–15 และดึงชื่อเพลงมาโชว์ให้ผู้จัดเห็นตอนเล่น</li>
+        <li>สลับแท็บดูทีละชุด เช็กว่าเพลงครบและเล่นได้</li>
+      </ul>
+    </section>
+
+    <!-- 3 PICK SET -->
+    <section class="scene" id="s3">
+      <div class="scene-head"><span class="scene-no">3</span><h2>ทีม 1 เลือกชุดเพลง</h2></div>
+      <div class="ipad"><div class="screen t1">
+        <div class="s-pad">
+          <div class="s-top"><span class="pill"><i></i>ทีม 1 เลือกก่อน</span><span class="chip">ทีม 2 ได้ชุดที่เหลือ</span></div>
+          <div class="sets">
+            <div class="set-card" style="--c:var(--sun)">
+              <div class="t">ชุดเพลงที่</div>
+              <div class="n">1</div>
+              <div class="s">15 เพลง · เต็ม 45 คะแนน</div>
+            </div>
+            <div class="set-card pick" style="--c:var(--mint)">
+              <div class="t">ชุดเพลงที่</div>
+              <div class="n">2</div>
+              <div class="s">เลือกแล้ว ✓</div>
+            </div>
+          </div>
+          <div class="s-top" style="justify-content:center"><span class="btn">ยืนยัน ทีม 1 เล่นชุดที่ 2 ➜</span></div>
+        </div>
+      </div></div>
+      <ul class="notes">
+        <li>ไม่ต้องตั้งชื่อทีม ใช้ <em>ทีม 1</em> (ชมพู) กับ <em>ทีม 2</em> (ฟ้า) สีนี้ตามไปทุกหน้า</li>
+        <li>การ์ดสองใบใหญ่ ไม่บอกชื่อเพลงข้างใน ทีม 1 แตะเลือกแล้วกดยืนยัน</li>
+        <li>ทีม 2 ได้ชุดที่เหลือโดยอัตโนมัติ ทั้งสองทีมไม่ได้ยินเพลงชุดของอีกฝ่ายก่อน</li>
+      </ul>
+    </section>
+
+    <!-- 4 READY -->
+    <section class="scene" id="s4">
+      <div class="scene-head"><span class="scene-no">4</span><h2>ตาของทีม · พร้อมเล่น</h2></div>
+      <div class="ipad"><div class="screen t1">
+        <div class="s-pad">
+          <div class="s-top"><span class="chip">รอบที่ 1 จาก 2</span><span class="chip" style="color:var(--mint)">ชุดเพลงที่ 2</span></div>
+          <div class="center">
+            <div class="sub">ตาของ</div>
+            <div class="big-title" style="color:var(--pink)">ทีม 1</div>
+            <div class="sub">15 เพลง · เวลา <b style="color:#fff;font-size:4cqw;font-weight:600">3:00</b> นาที · เพลงละ 3 คะแนน</div>
+            <div style="height:1cqw"></div>
+            <span class="btn team">เริ่มจับเวลา ▶</span>
+          </div>
+        </div>
+      </div></div>
+      <ul class="notes">
+        <li>หน้าจอเต็มด้วยสีของทีม ให้ทุกคนในห้องรู้ว่าตาใคร และกำลังเล่นชุดไหน</li>
+        <li>กด “เริ่มจับเวลา” แล้วนับถอยหลัง 3-2-1 จากนั้นเพลงที่ 1 พร้อมเล่น</li>
+      </ul>
+    </section>
+
+    <!-- 5 PLAYING -->
+    <section class="scene" id="s5">
+      <div class="scene-head"><span class="scene-no">5</span><h2>ทายเพลง (หน้าหลักของเกม)</h2></div>
+      <div class="ipad"><div class="screen t1">
+        <div class="s-pad" style="gap:1.6cqw">
+          <div class="s-top">
+            <span class="pill"><i></i>ทีม 1 · ชุด 2</span>
+            <span class="score">คะแนน<b>9</b> / 45</span>
+            <span class="timer" style="--p:.72"><span>2:10</span></span>
+          </div>
+          <div class="center" style="flex-direction:row;gap:4cqw">
+            <div class="song-no">เพลงที่<b>05</b></div>
+            <span class="play pause" aria-label="หยุดชั่วคราว"></span>
+            <div class="host">
+              <small>ชื่อเพลง · ผู้จัดดู</small>
+              <strong>ชื่อเพลง</strong>
+              <span>ศิลปิน</span>
+            </div>
+          </div>
+          <div class="actions">
+            <span class="btn">ข้าม ➜</span>
+            <span class="btn mint">ทายถูก ✓ +3</span>
+          </div>
+          <div class="strip">
+            <span class="ok">1</span><span class="ok">2</span><span class="ok">3</span><span class="sk">4</span><span class="now">5</span>
+            <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span>
+          </div>
+          <div class="legend"><span><i style="background:var(--mint)"></i>ทายถูก</span><span><i style="background:var(--sun)"></i>ข้ามไว้</span><span><i style="background:#fff"></i>กำลังเล่น</span><span><i style="background:rgba(255,255,255,.2)"></i>ยังไม่ถึง</span></div>
+        </div>
+      </div></div>
+      <ul class="notes">
+        <li>ปุ่มกลมใหญ่ตรงกลางเป็นปุ่ม <em>เล่น / หยุด</em> เพลงเริ่มเมื่อกดเท่านั้น</li>
+        <li>การ์ดขาวขวามือโชว์ <em>ชื่อเพลงและศิลปิน</em> ให้ผู้จัดเทียบกับคำตอบของทีม แล้วติ๊ก “ทายถูก” ได้ทันที</li>
+        <li><em>ทายถูก</em> = +3 คะแนน · <em>ข้าม</em> = ไปเพลงถัดไป เพลงนั้นเป็นสีเหลือง</li>
+        <li>นาฬิกานับถอยหลัง 3:00 เปลี่ยนเป็นสีแดงตอนเหลือ 30 วินาที และมีเสียงติ๊กใน 10 วินาทีสุดท้าย</li>
+      </ul>
+    </section>
+
+    <!-- 6 CORRECT -->
+    <section class="scene" id="s6">
+      <div class="scene-head"><span class="scene-no">6</span><h2>ทายถูก · +3 คะแนน</h2></div>
+      <div class="ipad"><div class="screen t1">
+        <div class="burst" aria-hidden="true"></div>
+        <div class="s-pad">
+          <div class="s-top">
+            <span class="pill"><i></i>ทีม 1 · ชุด 2</span>
+            <span class="score">คะแนน<b>12</b> / 45</span>
+            <span class="timer" style="--p:.68"><span>2:02</span></span>
+          </div>
+          <div class="center">
+            <div class="plus">ถูกต้อง! +3</div>
+            <div class="reveal">
+              <small>เพลงที่ 05</small>
+              <strong>ชื่อเพลง</strong>
+              <span>ศิลปิน</span>
+            </div>
+            <div style="height:1cqw"></div>
+            <span class="btn">เพลงถัดไป ➜</span>
+          </div>
+        </div>
+      </div></div>
+      <ul class="notes">
+        <li>คอนเฟตตีเด้งพร้อมเสียงเอฟเฟกต์สั้น ๆ คะแนนขึ้นทีละ 3</li>
+        <li>โชว์ชื่อเพลงให้ทั้งห้องเห็นแวบเดียว แล้วไปเพลงถัดไปอัตโนมัติใน 1.5 วินาที หรือกดเองก็ได้</li>
+        <li>นาฬิกาเดินต่อระหว่างนี้ (ปรับได้ ดูคำถามท้ายหน้า)</li>
+      </ul>
+    </section>
+
+    <!-- 7 REVISIT -->
+    <section class="scene" id="s7">
+      <div class="scene-head"><span class="scene-no">7</span><h2>วนกลับมาทายเพลงที่ข้าม</h2></div>
+      <div class="ipad"><div class="screen t1">
+        <div class="s-pad" style="gap:1.6cqw">
+          <div class="s-top">
+            <span class="pill"><i></i>ทีม 1 · ชุด 2</span>
+            <span class="score">คะแนน<b>36</b> / 45</span>
+            <span class="timer warn" style="--p:.2"><span>0:36</span></span>
+          </div>
+          <span class="banner">รอบวนกลับ · เหลือเพลงที่ข้าม 3 เพลง</span>
+          <div class="center" style="flex-direction:row;gap:4cqw">
+            <div class="song-no">เพลงที่<b>04</b></div>
+            <span class="play"></span>
+            <div class="host">
+              <small>ชื่อเพลง · ผู้จัดดู</small>
+              <strong>ชื่อเพลง</strong>
+              <span>ศิลปิน</span>
+            </div>
+          </div>
+          <div class="actions">
+            <span class="btn">ข้าม ➜</span>
+            <span class="btn mint">ทายถูก ✓ +3</span>
+          </div>
+          <div class="strip">
+            <span class="ok">1</span><span class="ok">2</span><span class="ok">3</span><span class="now">4</span><span class="ok">5</span>
+            <span class="ok">6</span><span class="ok">7</span><span class="ok">8</span><span class="sk">9</span><span class="ok">10</span><span class="ok">11</span><span class="sk">12</span><span class="ok">13</span><span class="ok">14</span><span class="ok">15</span>
+          </div>
+        </div>
+      </div></div>
+      <ul class="notes">
+        <li>พอเล่นถึงเพลง 15 แล้วยังมีเวลา ระบบพากลับไปเพลงที่ข้ามไว้อันแรกเอง (ตัวอย่างนี้คือ 4 → 9 → 12)</li>
+        <li>ข้ามซ้ำได้ ระบบวนเพลงที่ยังไม่ถูกไปเรื่อย ๆ จนหมดเวลาหรือถูกครบ 15 เพลง (45 คะแนน)</li>
+        <li>แตะช่องสีเหลืองในแถบเพื่อกระโดดไปเพลงนั้นได้ทุกเมื่อ</li>
+      </ul>
+    </section>
+
+    <!-- 8 TIME UP -->
+    <section class="scene" id="s8">
+      <div class="scene-head"><span class="scene-no">8</span><h2>หมดเวลา · เสียงเตือน</h2></div>
+      <div class="ipad"><div class="screen t1">
+        <div class="s-pad">
+          <div class="s-top"><span class="pill"><i></i>ทีม 1 · ชุด 2</span><span class="sound">🔔 เสียงเตือนหมดเวลา</span><span class="timer warn" style="--p:0"><span>0:00</span></span></div>
+          <div class="center">
+            <div class="timeup">หมดเวลา!</div>
+            <div class="stats">
+              <div class="stat"><b>12</b>ทายถูก</div>
+              <div class="stat"><b>3</b>ไม่ได้คะแนน</div>
+              <div class="stat"><b style="color:var(--sun)">36</b>คะแนน / 45</div>
+            </div>
+            <span class="btn" style="background:var(--sky);color:#fff">ตาของ ทีม 2 · ชุดที่ 1 ➜</span>
+          </div>
+        </div>
+      </div></div>
+      <ul class="notes">
+        <li>เวลาครบ 3:00 เพลงหยุดทันที มี <em>เสียงเตือนหมดเวลา</em> ดังชัด ๆ และตัวหนังสือ “หมดเวลา!” สั่น</li>
+        <li>ปุ่มทายถูก/ข้ามถูกล็อก ป้องกันกดเพิ่มหลังหมดเวลา</li>
+        <li>ปุ่มสีฟ้าพาไปหน้า “ตาของทีม 2” กับชุดเพลงที่เหลือ หลังทีม 2 หมดเวลา ปุ่มเปลี่ยนเป็น “ดูสรุปคะแนน”</li>
+      </ul>
+    </section>
+
+    <!-- 9 SCOREBOARD -->
+    <section class="scene" id="s9">
+      <div class="scene-head"><span class="scene-no">9</span><h2>สรุปคะแนน</h2></div>
+      <div class="ipad"><div class="screen">
+        <div class="burst" aria-hidden="true" style="opacity:.7"></div>
+        <div class="s-pad" style="gap:1.6cqw">
+          <div class="s-top"><span class="chip">สรุปคะแนน · เต็มทีมละ 45</span><span class="btn ghost">เล่นใหม่</span></div>
+          <div class="podium">
+            <div class="col">
+              <span class="crown">ผู้ชนะ!</span>
+              <span class="name" style="color:var(--pink)">ทีม 1 · ชุด 2</span>
+              <div class="bar" style="height:20cqw;background:var(--pink)">36</div>
+            </div>
+            <div class="col">
+              <span class="name" style="color:var(--sky)">ทีม 2 · ชุด 1</span>
+              <div class="bar" style="height:15cqw;background:var(--sky)">27</div>
+            </div>
+          </div>
+          <div class="grid15">
+            <span></span><span class="h">1</span><span class="h">2</span><span class="h">3</span><span class="h">4</span><span class="h">5</span><span class="h">6</span><span class="h">7</span><span class="h">8</span><span class="h">9</span><span class="h">10</span><span class="h">11</span><span class="h">12</span><span class="h">13</span><span class="h">14</span><span class="h">15</span>
+            <span class="n" style="color:var(--pink)">ทีม 1</span>
+            <span class="c y1"></span><span class="c y1"></span><span class="c y1"></span><span class="c y1"></span><span class="c y1"></span><span class="c y1"></span><span class="c y1"></span><span class="c y1"></span><span class="c"></span><span class="c y1"></span><span class="c y1"></span><span class="c"></span><span class="c y1"></span><span class="c y1"></span><span class="c"></span>
+            <span class="n" style="color:var(--sky)">ทีม 2</span>
+            <span class="c y2"></span><span class="c y2"></span><span class="c"></span><span class="c y2"></span><span class="c y2"></span><span class="c y2"></span><span class="c y2"></span><span class="c"></span><span class="c y2"></span><span class="c"></span><span class="c y2"></span><span class="c y2"></span><span class="c"></span><span class="c"></span><span class="c"></span>
+          </div>
+        </div>
+      </div></div>
+      <ul class="notes">
+        <li>กราฟแท่งสองสีโตขึ้นให้ลุ้น โชว์คะแนนเต็ม 45 ของแต่ละทีม แล้วมงกุฎ “ผู้ชนะ!” เด้งขึ้น</li>
+        <li>ตารางล่างบอกว่าแต่ละทีมทายเพลงไหนถูก (ช่องมีสี = ถูก ได้ 3 คะแนน)</li>
+        <li>ถ้าคะแนนเท่ากันขึ้น “เสมอ!” ให้พิธีกรตัดสินด้วยเพลงพิเศษ</li>
+      </ul>
+    </section>
+  </main>
+
+  <section class="section" id="rules">
+    <h2>กติกาและการทำงานของระบบ</h2>
+    <div class="cols">
+      <div class="box">
+        <h3><span class="dot" style="background:var(--pink)"></span>ชุดเพลงและลำดับ</h3>
+        <ol>
+          <li>มีเพลง 2 ชุด ชุดละ 15 เพลง ทีม 1 เลือกชุดก่อน ทีม 2 ได้ชุดที่เหลือ</li>
+          <li>เล่นเรียง 1 → 15 ตามเลขหน้าชื่อไฟล์</li>
+          <li>กดข้ามได้ไม่จำกัด เล่นถึงเพลง 15 แล้ววนกลับไปเพลงที่ข้ามไว้</li>
+          <li>แตะช่องสีเหลืองในแถบ 1–15 เพื่อกระโดดไปเพลงนั้นได้ทุกเมื่อ</li>
+        </ol>
+      </div>
+      <div class="box">
+        <h3><span class="dot" style="background:var(--mint)"></span>คะแนนและเวลา</h3>
+        <ul>
+          <li>ทายถูกในเวลา 3 นาที ได้เพลงละ <b>3 คะแนน</b> · 15 เพลง เต็ม <b>45 คะแนน</b> ต่อทีม</li>
+          <li>ข้ามไม่หักคะแนน</li>
+          <li>เสียงติ๊ก 10 วินาทีสุดท้าย และเสียงเตือนตอนหมดเวลา</li>
+          <li>ปุ่มเล็กสำหรับผู้จัด: หยุดเวลาชั่วคราว และย้อนกลับถ้าเผลอกด “ทายถูก” ผิด</li>
+          <li>คะแนนไม่หายถ้าเผลอปิดหน้าจอ เปิดใหม่เล่นต่อได้</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3><span class="dot" style="background:var(--sky)"></span>การใช้งานบน iPad</h3>
+        <ul>
+          <li>ผู้จัดถือ iPad เห็นชื่อเพลงบนจอ ฟังคำตอบแล้วติ๊กถูกเอง</li>
+          <li>เว็บแอปเปิดใน Safari แล้ว “เพิ่มไปยังหน้าจอโฮม” ให้เปิดเต็มจอเหมือนแอป</li>
+          <li>จอแนวนอน ปุ่มใหญ่ กดด้วยนิ้วได้ถนัด ต่อลำโพง Bluetooth หรือสายได้</li>
+          <li>ใส่เพลงใน <code>Music/ชุด1/</code> และ <code>Music/ชุด2/</code> ตอนนี้ยังว่าง</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="questions">
+    <h2>เรื่องที่ยังต้องตัดสินใจ</h2>
+    <div class="box" style="gap:16px">
+      <div class="q"><strong>1. เพลงเริ่มเล่นตรงไหน?</strong><span>เล่นตั้งแต่ต้นเพลง หรือตัดมาเฉพาะท่อนฮุก/อินโทรสั้น ๆ (เช่น 15 วินาที) ถ้าตัดท่อน ระบบกำหนดจุดเริ่มของแต่ละเพลงได้</span></div>
+      <div class="q"><strong>2. นาฬิกาหยุดตอนโชว์ “ถูกต้อง! +3” หรือไม่?</strong><span>ตอนนี้ออกแบบให้เดินต่อ (โชว์แค่ 1.5 วินาที) ถ้าอยากให้ยุติธรรมขึ้นอีก ให้หยุดระหว่างโชว์ได้</span></div>
+      <div class="q"><strong>3. iPad จะต่อขึ้นจอใหญ่ให้ทั้งห้องดูไหม?</strong><span>ถ้าต่อ ผู้เล่นจะเห็นชื่อเพลงบนการ์ดของผู้จัดด้วย ต้องแยกเป็นจอผู้จัดกับจอผู้ชม ถ้าไม่ต่อ ใช้แบบนี้ได้เลย</span></div>
+    </div>
+  </section>
+</div>
